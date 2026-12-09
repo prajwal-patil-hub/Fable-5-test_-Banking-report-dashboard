@@ -1,0 +1,12 @@
+# Netlify deploys the SOP / user manual (static site in manual/).
+# The application itself (FastAPI + Next.js) is not deployed by this config.
+[build]
+  publish = "manual"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

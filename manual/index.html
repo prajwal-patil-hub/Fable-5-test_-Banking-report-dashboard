@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign — SOP &amp; User Manual</title>
+<meta name="description" content="Standard Operating Procedure and user manual for Sovereign, the Indian Banking Annual Report Intelligence Platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f2; --side:#f2eee3; --card:#ffffff; --gold:#8c6d3f; --sand:#a6957c;
+    --text:#26221a; --muted:#7a7060; --border:#e6dfce; --ok:#44684f; --warn:#8f6a2a; --risk:#96403c;
+    --code:#f4f0e6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold)}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.25}
+  h1{font-size:2.4rem;margin:.2em 0 .3em}
+  h2{font-size:1.65rem;margin:0 0 .6em;padding-top:.3em}
+  h3{font-size:1.15rem;margin:1.6em 0 .5em}
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+  nav{background:var(--side);border-right:1px solid var(--border);padding:28px 22px;position:sticky;top:0;height:100vh;overflow:auto}
+  nav .brand{font-family:"Playfair Display",serif;letter-spacing:.3em;color:var(--gold);font-size:20px}
+  nav .sub{font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+  nav ol{list-style:none;padding:0;margin:0;counter-reset:s}
+  nav li{counter-increment:s}
+  nav li a{display:block;padding:5px 8px;color:var(--text);text-decoration:none;font-size:13.5px;border-left:2px solid transparent}
+  nav li a::before{content:counter(s) ". ";color:var(--muted)}
+  nav li a:hover{border-left-color:var(--gold);background:#fff8}
+  main{padding:48px clamp(16px,5vw,72px) 96px;max-width:1040px}
+  section{margin:0 0 56px;scroll-margin-top:24px}
+  .hero{border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:44px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--border);padding:20px 24px;margin:16px 0}
+  .callout{border-left:3px solid var(--gold);background:var(--card);padding:14px 18px;margin:16px 0}
+  .callout.warn{border-left-color:var(--warn)} .callout.risk{border-left-color:var(--risk)} .callout.ok{border-left-color:var(--ok)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card)}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--side);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  code{background:var(--code);padding:1px 6px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:var(--code);border:1px solid var(--border);padding:14px 16px;overflow:auto;font-size:13px;line-height:1.55}
+  pre code{background:none;padding:0}
+  ol.steps{counter-reset:st;list-style:none;padding:0}
+  ol.steps>li{counter-increment:st;position:relative;padding:0 0 14px 44px}
+  ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:13px;font-family:"Playfair Display",serif}
+  figure{margin:18px 0}
+  figure img{width:100%;border:1px solid var(--border);display:block}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+  .flow div{background:var(--card);border:1px solid var(--border);padding:14px 12px;text-align:center}
+  .flow b{display:block;font-family:"Playfair Display",serif;font-weight:500;color:var(--gold);font-size:17px}
+  .flow span{font-size:12.5px;color:var(--muted)}
+  .pill{display:inline-block;border:1px solid currentColor;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:1px 8px}
+  .pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.risk{color:var(--risk)}
+  footer{border-top:1px solid var(--border);padding-top:20px;font-size:12px;color:var(--muted)}
+  .menu-btn{display:none}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border)}
+    .flow{grid-template-columns:1fr 1fr}
+    h1{font-size:1.9rem}
+  }
+  @media print{
+    nav{display:none} .layout{grid-template-columns:1fr} main{max-width:none;padding:0}
+    section{page-break-inside:avoid} a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Contents">
+  <div class="brand">SOVEREIGN</div>
+  <div class="sub">SOP &amp; User Manual</div>
+  <ol>
+    <li><a href="#purpose">Purpose &amp; scope</a></li>
+    <li><a href="#roles">Roles &amp; responsibilities</a></li>
+    <li><a href="#overview">How the platform works</a></li>
+    <li><a href="#setup">One-time setup (MacBook)</a></li>
+    <li><a href="#start">SOP-01 Start the platform</a></li>
+    <li><a href="#navigate">SOP-02 Navigate the dashboard</a></li>
+    <li><a href="#upload">SOP-03 Upload an annual report</a></li>
+    <li><a href="#register">SOP-04 Register a new bank</a></li>
+    <li><a href="#review">SOP-05 Review &amp; verify figures</a></li>
+    <li><a href="#validation">SOP-06 Resolve validation flags</a></li>
+    <li><a href="#benchmark">SOP-07 Peer benchmarking</a></li>
+    <li><a href="#export">SOP-08 Produce deliverables</a></li>
+    <li><a href="#persist">SOP-09 Persistent data (Supabase)</a></li>
+    <li><a href="#ai">SOP-10 AI fallback (GLM)</a></li>
+    <li><a href="#rules">Business rules &amp; standards</a></li>
+    <li><a href="#kpis">KPI glossary</a></li>
+    <li><a href="#qa">Engagement QA checklist</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#revision">Revision history</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="label">Standard Operating Procedure · User Manual</div>
+  <h1>Sovereign — Indian Banking Annual Report Intelligence</h1>
+  <p>How to turn Indian bank annual reports into a validated KPI dataset, peer benchmarking, executive commentary and boardroom-ready deliverables — with every figure traceable to its source page.</p>
+  <div class="meta">
+    <span><b>Document</b> SOP-SOV-001</span>
+    <span><b>Version</b> 1.0</span>
+    <span><b>Effective</b> December 2026</span>
+    <span><b>Applies to</b> Platform v0.1</span>
+    <span><b>Classification</b> Internal</span>
+  </div>
+</header>
+
+<section id="purpose">
+  <h2>1. Purpose &amp; scope</h2>
+  <p><b>Purpose.</b> This SOP standardises how engagement teams use Sovereign to analyse Indian scheduled commercial banks, so that every number in a client deliverable is extracted, validated and documented the same way, every time.</p>
+  <p><b>In scope.</b> Indian public-sector, private-sector, small finance and foreign banks operating in India; annual reports, Basel III Pillar 3 disclosures, ESG/BRSR reports, investor presentations and financial statements in PDF form (native or scanned).</p>
+  <p><b>Out of scope (v1).</b> Regional rural banks, co-operative banks, NBFCs; real-time market data; regulatory filings submitted to RBI in non-PDF formats.</p>
+  <div class="callout warn"><b>Golden rule.</b> Sovereign never invents a real bank's figures. The 45 Indian banks in the list start empty; their numbers come <i>only</i> from documents you upload. The four banks marked <b>(demo)</b> are fictional and must never appear in client work.</div>
+</section>
+
+<section id="roles">
+  <h2>2. Roles &amp; responsibilities</h2>
+  <table>
+    <tr><th>Role</th><th>Responsibilities in Sovereign</th></tr>
+    <tr><td>Analyst / Associate</td><td>Sources official annual reports, uploads them (SOP-03), reviews extracted figures and lineage (SOP-05), resolves validation flags (SOP-06).</td></tr>
+    <tr><td>Senior / Reviewer</td><td>Signs off the QA checklist (§17), spot-checks lineage against source PDFs, approves benchmarking peer sets (SOP-07).</td></tr>
+    <tr><td>Manager / Engagement Lead</td><td>Approves exported deliverables (SOP-08) before client release; owns the decision on any overridden or excluded figure.</td></tr>
+    <tr><td>Platform owner</td><td>Maintains the installation, database (SOP-09) and AI configuration (SOP-10); applies version updates.</td></tr>
+  </table>
+</section>
+
+<section id="overview">
+  <h2>3. How the platform works</h2>
+  <div class="flow">
+    <div><b>Upload</b><span>Bank's annual report PDF</span></div>
+    <div><b>Extract</b><span>~30 KPIs, each linked to its source page</span></div>
+    <div><b>Validate</b><span>Banking &amp; RBI checks flag doubtful figures</span></div>
+    <div><b>Analyse</b><span>Trends, peer ranks, written insight</span></div>
+    <div><b>Deliver</b><span>Dashboard · PDF · PowerPoint · Excel</span></div>
+  </div>
+  <p>One verified set of numbers powers every output. The dashboard, PDF report, board deck and Excel pack all read the same validated warehouse — they can never disagree with each other.</p>
+  <figure><img src="assets/overview.png" alt="Executive Overview screen"><figcaption>Executive Overview — headline KPIs with validation badges and year-over-year movement, plus the auto-generated “Year in Brief”.</figcaption></figure>
+</section>
+
+<section id="setup">
+  <h2>4. One-time setup (MacBook, Apple Silicon)</h2>
+  <p>Prerequisites: Homebrew, Python 3.11+, Node.js 20+, Git. Check with:</p>
+<pre><code>python3 --version   # 3.11 or newer
+node --version      # v20 or newer
+git --version</code></pre>
+  <ol class="steps">
+    <li><b>Get the code</b>
+<pre><code>cd ~/Desktop
+git clone https://github.com/prajwal-patil-hub/Fable-5-test_-Banking-report-dashboard.git
+cd Fable-5-test_-Banking-report-dashboard</code></pre></li>
+    <li><b>Install the backend</b>
+<pre><code>cd backend
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev,postgres]"</code></pre></li>
+    <li><b>Install the frontend</b>
+<pre><code>cd ../frontend
+npm install</code></pre></li>
+    <li><b>Optional — scanned PDF support:</b> <code>brew install tesseract</code> and <code>cd ../backend &amp;&amp; .venv/bin/pip install -e ".[ocr]"</code></li>
+  </ol>
+</section>
+
+<section id="start">
+  <h2>5. SOP-01 — Start the platform</h2>
+  <p>The platform runs as two services; each needs its own Terminal tab that stays open.</p>
+  <ol class="steps">
+    <li><b>Tab 1 — backend:</b>
+<pre><code>cd ~/Desktop/Fable-5-test_-Banking-report-dashboard/backend
+.venv/bin/uvicorn app.main:app --reload --port 8000</code></pre>
+      Wait for <code>Application startup complete.</code> (this is output to read, not a command to type).</li>
+    <li><b>Tab 2 — frontend</b> (press <b>⌘ + T</b> for a new tab):
+<pre><code>cd ~/Desktop/Fable-5-test_-Banking-report-dashboard/frontend
+npm run dev</code></pre>
+      Wait for <code>✓ Ready</code>.</li>
+    <li>Open <a href="http://localhost:3000">http://localhost:3000</a> in Chrome or Safari.</li>
+    <li><b>To stop:</b> press <b>Ctrl + C</b> in each tab.</li>
+  </ol>
+  <div class="callout"><b>Updating to a new version:</b> stop both tabs, run <code>git pull</code> in the project folder, then repeat this SOP. If you use the default local database and the release notes mention a schema change, delete <code>backend/sovereign.db</code> first (this erases local uploads — use SOP-09 to avoid that).</div>
+</section>
+
+<section id="navigate">
+  <h2>6. SOP-02 — Navigate the dashboard</h2>
+  <table>
+    <tr><th>Control</th><th>Where</th><th>What it does</th></tr>
+    <tr><td>Institution</td><td>Top bar</td><td>Selects the bank. Grouped into Public Sector (PSU), Private Sector, Small Finance Banks, Foreign Banks. “— no data yet” means no report uploaded.</td></tr>
+    <tr><td>Fiscal Year</td><td>Top bar</td><td>Indian FY (FY2025 = year ended 31 March 2025). Only years with uploaded data appear.</td></tr>
+    <tr><td>₹ Cr / $ mn</td><td>Top bar</td><td>Display currency for money values only. Ratios never change. Exports always stay in ₹.</td></tr>
+    <tr><td>Executive Overview</td><td>Sidebar</td><td>Six headline KPIs, written summary, data-assurance strip.</td></tr>
+    <tr><td>Modules</td><td>Sidebar</td><td>Financial Performance, Asset Quality, Capital Adequacy, Liquidity, Operations — KPI cards, 3-year trends, commentary and recommendations.</td></tr>
+    <tr><td>Peer Benchmarking</td><td>Sidebar</td><td>Ranks and percentiles versus peers, filterable by cohort.</td></tr>
+    <tr><td>Documents</td><td>Sidebar</td><td>Upload reports, register new banks, see the document library.</td></tr>
+    <tr><td>Executive Deliverables</td><td>Sidebar</td><td>Download Excel, PowerPoint and PDF outputs.</td></tr>
+  </table>
+  <p>Your bank, year and currency choices are remembered between visits.</p>
+</section>
+
+<section id="upload">
+  <h2>7. SOP-03 — Upload an annual report</h2>
+  <div class="callout ok"><b>Source policy.</b> Use only official documents: the bank's own Investor Relations website, NSE/BSE filings, or RBI publications. Never use third-party summaries or re-typed figures.</div>
+  <ol class="steps">
+    <li>Download the bank's integrated annual report PDF from an official source. Note the fiscal year it covers.</li>
+    <li>Go to <b>Documents</b> → <b>Submit a Document</b>.</li>
+    <li>Choose the file, select the <b>Institution</b>, the <b>Document Type</b> (Annual Report, Basel Disclosures, …) and type the <b>Fiscal Year</b> as <code>FY2025</code> format.</li>
+    <li>Click <b>Upload &amp; Extract</b>. A typical report processes in seconds; scanned reports take longer (OCR).</li>
+    <li>Read the result panel: <i>values extracted</i> and the <span class="pill ok">Passed</span> / <span class="pill warn">Warnings</span> / <span class="pill risk">Failed</span> counts.</li>
+    <li>Switch the top bar to that bank and year and continue with SOP-05.</li>
+  </ol>
+  <table>
+    <tr><th>Document status</th><th>Meaning</th><th>Action</th></tr>
+    <tr><td><code>processed</code></td><td>Text-based PDF read normally</td><td>Proceed to review</td></tr>
+    <tr><td><code>processed_ocr</code></td><td>Scanned PDF read via OCR; confidence reduced</td><td>Review every figure against the PDF</td></tr>
+    <tr><td><code>ocr_required</code></td><td>Scanned PDF but OCR not installed</td><td>Install Tesseract (§4) and re-upload</td></tr>
+  </table>
+  <div class="callout warn"><b>Wrong year?</b> Sovereign reads the period printed in the document. If you file a FY2025 report as FY2026, a <i>“Declared fiscal year matches document text”</i> warning appears. Re-upload under the correct year.</div>
+</section>
+
+<section id="register">
+  <h2>8. SOP-04 — Register a bank that is not listed</h2>
+  <ol class="steps">
+    <li>Go to <b>Documents</b> → <b>Institution not listed?</b></li>
+    <li>Enter the bank's full legal name and choose its category (PSU, Private, SFB, Foreign).</li>
+    <li>Click <b>Register Institution</b>. The bank is selected automatically; now upload its report (SOP-03).</li>
+  </ol>
+  <p>Duplicate names are refused. The category determines which peer cohort the bank is ranked in — choose it carefully.</p>
+</section>
+
+<section id="review">
+  <h2>9. SOP-05 — Review &amp; verify figures</h2>
+  <p>Every KPI card is clickable. Clicking opens the <b>Source &amp; Lineage</b> panel showing:</p>
+  <table>
+    <tr><th>Field</th><th>Use it to…</th></tr>
+    <tr><td>Source document &amp; page</td><td>Open the PDF to that page and confirm the figure.</td></tr>
+    <tr><td>Extraction method</td><td><b>Table</b> (most reliable) · <b>Rule-based</b> (read from text) · <b>Derived</b> (calculated from other reported figures — formula shown) · <b>LLM</b> (AI fallback — always verify) · <b>Manual</b> (demo data).</td></tr>
+    <tr><td>Confidence</td><td>Prioritise checking anything below 75%.</td></tr>
+    <tr><td>Source text</td><td>The exact sentence or table row the number came from.</td></tr>
+  </table>
+  <h3>Minimum verification standard</h3>
+  <ol>
+    <li>Verify all six headline KPIs on the Executive Overview against the PDF.</li>
+    <li>Verify every figure with confidence below 75% or method <b>LLM</b>.</li>
+    <li>Verify every figure carrying a warning or failed badge (SOP-06).</li>
+    <li>For derived ratios, confirm the input figures — the ratio follows automatically.</li>
+  </ol>
+</section>
+
+<section id="validation">
+  <h2>10. SOP-06 — Resolve validation flags</h2>
+  <p>Every upload runs the full rule set. Badges appear on the affected KPI card; the Overview's <b>Data Assurance</b> strip counts them.</p>
+  <table>
+    <tr><th>Badge</th><th>Meaning</th><th>Required action</th></tr>
+    <tr><td><span class="pill ok">Validated</span></td><td>All applicable checks passed</td><td>Standard review (SOP-05)</td></tr>
+    <tr><td><span class="pill warn">Warning</span></td><td>Inconsistent, unusual or below an RBI threshold</td><td>Check against the PDF; document the explanation in working papers</td></tr>
+    <tr><td><span class="pill risk">Failed</span></td><td>Breaks a banking identity or an impossible magnitude</td><td>Do not use in deliverables until resolved</td></tr>
+  </table>
+  <h3>Most common causes</h3>
+  <ul>
+    <li><b>“Implausible magnitude — exceeds ₹100 lakh crore”</b> — the report is denominated in ₹ lakh or ₹ thousands and the caption was missed. Check the statement heading (e.g. “₹ in lakh”) and re-upload; contact the platform owner if it persists.</li>
+    <li><b>Reported ROE / GNPA / CASA ratio diverges from components</b> — usually the bank uses average rather than closing balances. Note the basis; the reported figure is kept.</li>
+    <li><b>RBI floor warnings</b> (CET1, Tier 1, CRAR, LCR, NSFR) — verify the figure; if correct, this is a genuine finding worth highlighting to the client.</li>
+    <li><b>Large YoY movement</b> — verify units and that both years come from comparable statements (standalone vs consolidated).</li>
+  </ul>
+  <div class="callout risk"><b>Never</b> carry a Failed figure into a client deliverable. If a figure cannot be resolved, exclude it and state the exclusion in the report.</div>
+</section>
+
+<section id="benchmark">
+  <h2>11. SOP-07 — Peer benchmarking</h2>
+  <figure><img src="assets/benchmarking.png" alt="Peer Benchmarking screen"><figcaption>Peer Benchmarking — the selected bank in deep gold, peers in sand; ranking table with percentiles.</figcaption></figure>
+  <ol class="steps">
+    <li>Open <b>Peer Benchmarking</b> with your bank selected.</li>
+    <li>Set <b>Peer set</b> to the relevant cohort (e.g. <i>Private Sector</i>) — comparing an SFB with SBI is rarely meaningful.</li>
+    <li>Choose an <b>Indicator</b>; rank 1 is always the best performer for that metric (lowest is best for GNPA and cost-to-income).</li>
+    <li>Compare on <b>ratios</b> (ROE, GNPA %, CRAR, CASA %). Absolute ₹ figures mostly reflect bank size.</li>
+  </ol>
+  <div class="callout"><b>Peer coverage.</b> Benchmarks include only banks with uploaded data for that fiscal year. State the peer set and its size in every deliverable.</div>
+</section>
+
+<section id="export">
+  <h2>12. SOP-08 — Produce deliverables</h2>
+  <p>Go to <b>Executive Deliverables</b> with the bank and year selected.</p>
+  <table>
+    <tr><th>Output</th><th>Contents</th><th>Typical use</th></tr>
+    <tr><td>Excel Data Pack</td><td>All validated KPIs with full lineage columns, per-category tabs, benchmarking, trends</td><td>Working papers, analyst review</td></tr>
+    <tr><td>Board Presentation (PPTX)</td><td>Title, executive summary, highlights, one slide per module, benchmarking appendix</td><td>Client and steering-committee meetings</td></tr>
+    <tr><td>Intelligence Report (PDF)</td><td>Cover, contents, module analysis, peer tables, KPI lineage appendix</td><td>Formal written deliverable</td></tr>
+  </table>
+  <div class="callout warn"><b>Before release:</b> complete the QA checklist (§17). Commentary is generated from the figures by fixed rules — review wording for client context, but do not alter numbers outside the platform.</div>
+</section>
+
+<section id="persist">
+  <h2>13. SOP-09 — Persistent data with Supabase</h2>
+  <p>By default data is stored in a local file and can be lost when updating. For engagement work, store it in Supabase (managed PostgreSQL).</p>
+  <ol class="steps">
+    <li>Create a project at <a href="https://supabase.com">supabase.com</a>; save the database password securely.</li>
+    <li>In Supabase: <b>Project Settings → Database → Connection string → URI</b>.</li>
+    <li>Change the prefix <code>postgres://</code> to <code>postgresql+psycopg://</code>, then before starting the backend:
+<pre><code>export SOVEREIGN_DATABASE_URL="postgresql+psycopg://postgres.&lt;ref&gt;:&lt;PASSWORD&gt;@aws-0-&lt;region&gt;.pooler.supabase.com:5432/postgres"</code></pre></li>
+    <li>Start the backend (SOP-01). First start creates the tables and the bank list in Supabase.</li>
+    <li>Optional: add the <code>export</code> line to <code>~/.zshrc</code> so it applies automatically.</li>
+  </ol>
+  <div class="callout risk"><b>Security.</b> Never commit or email the connection string — it contains the database password.</div>
+</section>
+
+<section id="ai">
+  <h2>14. SOP-10 — AI fallback (GLM)</h2>
+  <p>AI is <b>off by default</b>. Figures come from deterministic extraction. When enabled, the AI only proposes figures the rules missed, must quote the exact source sentence (verified against the page), and always ranks below deterministic extraction.</p>
+  <h3>Option A — GLM cloud (recommended on MacBook Air)</h3>
+<pre><code>export SOVEREIGN_LLM_EXTRACTION_ENABLED=true
+export SOVEREIGN_LLM_PROVIDER=openai_compatible
+export SOVEREIGN_LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+export SOVEREIGN_LLM_API_KEY=&lt;your GLM key&gt;
+export SOVEREIGN_LLM_MODEL=glm-4-flash</code></pre>
+  <h3>Option B — GLM locally via Ollama (offline, ≥16 GB RAM advised)</h3>
+<pre><code>brew install ollama &amp;&amp; brew services start ollama
+ollama pull glm4
+export SOVEREIGN_LLM_EXTRACTION_ENABLED=true
+export SOVEREIGN_LLM_PROVIDER=ollama
+export SOVEREIGN_LLM_MODEL=glm4</code></pre>
+  <p>Set these before starting the backend. Check client data-handling terms before sending documents to any cloud AI service.</p>
+</section>
+
+<section id="rules">
+  <h2>15. Business rules &amp; Indian banking standards</h2>
+  <h3>Units &amp; conventions</h3>
+  <ul>
+    <li>All money stored in <b>₹ crore</b>. Reports in ₹ lakh (÷100), ₹ million (÷10), ₹ billion (×100), ₹ thousand (÷10,000) are converted automatically from the statement caption.</li>
+    <li>Indian digit grouping (1,23,456.78) and bracketed negatives are understood. “25 bps” = 0.25 percentage points.</li>
+    <li>Fiscal year: Indian FY ending 31 March.</li>
+    <li>USD display: ₹ crore × 10 ÷ rate (default 83.5 INR/USD) — display only.</li>
+  </ul>
+  <h3>RBI / Basel III (India) regulatory thresholds</h3>
+  <table>
+    <tr><th>Metric</th><th>Threshold checked</th><th>Basis</th></tr>
+    <tr><td>CET1 ratio</td><td>≥ 8.0%</td><td>5.5% minimum + 2.5% capital conservation buffer</td></tr>
+    <tr><td>Tier 1 ratio</td><td>≥ 9.5%</td><td>7.0% minimum + 2.5% CCB</td></tr>
+    <tr><td>CRAR</td><td>≥ 11.5%</td><td>9.0% minimum + 2.5% CCB</td></tr>
+    <tr><td>LCR</td><td>≥ 100%</td><td>RBI LCR framework</td></tr>
+    <tr><td>NSFR</td><td>≥ 100%</td><td>RBI NSFR framework</td></tr>
+  </table>
+  <h3>Data-integrity rules</h3>
+  <table>
+    <tr><th>Rule</th><th>Severity</th></tr>
+    <tr><td>Net NPA ≤ Gross NPA</td><td><span class="pill risk">Error</span></td></tr>
+    <tr><td>CET1 ≤ Tier 1 ≤ CRAR</td><td><span class="pill risk">Error</span></td></tr>
+    <tr><td>PCR and CASA ratio within 0–100%</td><td><span class="pill risk">Error</span></td></tr>
+    <tr><td>No single figure above ₹100 lakh crore (the RBI's entire balance sheet is ₹76.25 lakh crore, FY25)</td><td><span class="pill risk">Error</span></td></tr>
+    <tr><td>Reported ROE / GNPA ratio / CASA ratio consistent with components</td><td><span class="pill warn">Warning</span></td></tr>
+    <tr><td>Ratios within plausible Indian-bank ranges (e.g. NIM 0–15%, GNPA 0–40%)</td><td><span class="pill warn">Warning</span></td></tr>
+    <tr><td>Year-on-year movement below 60%</td><td><span class="pill warn">Warning</span></td></tr>
+    <tr><td>Declared fiscal year matches document</td><td><span class="pill warn">Warning</span></td></tr>
+  </table>
+  <h3>Calculation principles</h3>
+  <ul>
+    <li><b>Reported beats derived.</b> A figure the bank publishes is always kept; Sovereign calculates a ratio only when it is missing, and flags disagreement instead of overwriting.</li>
+    <li><b>Single source of truth.</b> Dashboard, PDF, PowerPoint and Excel read the same validated data.</li>
+    <li><b>Deterministic commentary.</b> Every sentence of narrative is driven by a figure, a threshold or a peer rank — no free-form AI writing.</li>
+  </ul>
+</section>
+
+<section id="kpis">
+  <h2>16. KPI glossary</h2>
+  <table>
+    <tr><th>KPI</th><th>Definition / formula</th><th>Better when</th></tr>
+    <tr><td>Net Interest Income (NII)</td><td>Interest earned − interest expended</td><td>Higher</td></tr>
+    <tr><td>Net Interest Margin (NIM)</td><td>NII ÷ average interest-earning assets (as reported)</td><td>Higher</td></tr>
+    <tr><td>Profit After Tax (PAT)</td><td>Net profit for the year</td><td>Higher</td></tr>
+    <tr><td>Return on Assets (ROA)</td><td>PAT ÷ Total Assets × 100</td><td>Higher</td></tr>
+    <tr><td>Return on Equity (ROE)</td><td>PAT ÷ Net Worth × 100</td><td>Higher</td></tr>
+    <tr><td>Cost-to-Income</td><td>Operating Expenses ÷ (NII + Other Income) × 100</td><td>Lower</td></tr>
+    <tr><td>Gross NPA ratio</td><td>Gross NPA ÷ Gross Advances × 100</td><td>Lower</td></tr>
+    <tr><td>Net NPA ratio</td><td>Net NPA ÷ Net Advances (as reported)</td><td>Lower</td></tr>
+    <tr><td>Provision Coverage (PCR)</td><td>Provisions held ÷ Gross NPA (as reported)</td><td>Higher (≥70% prudent)</td></tr>
+    <tr><td>CET1 / Tier 1 / CRAR</td><td>Capital tier ÷ Risk-Weighted Assets</td><td>Higher</td></tr>
+    <tr><td>CASA ratio</td><td>CASA Deposits ÷ Total Deposits × 100</td><td>Higher</td></tr>
+    <tr><td>LCR / NSFR</td><td>Liquidity coverage / stable funding (as reported)</td><td>Higher (≥100%)</td></tr>
+    <tr><td>Deposit / Loan growth</td><td>Year-on-year % change</td><td>Context-dependent</td></tr>
+  </table>
+</section>
+
+<section id="qa">
+  <h2>17. Engagement QA checklist</h2>
+  <div class="card">
+    <p class="label">Complete before any client release</p>
+    <ol>
+      <li>☐ Every source document is official (bank IR site, NSE/BSE, RBI) and the correct fiscal year.</li>
+      <li>☐ Standalone vs consolidated basis is consistent across all banks compared.</li>
+      <li>☐ No <span class="pill risk">Failed</span> figures in the deliverable; every <span class="pill warn">Warning</span> is explained in working papers.</li>
+      <li>☐ Six headline KPIs verified against source pages (SOP-05).</li>
+      <li>☐ All LLM-sourced and &lt;75%-confidence figures verified.</li>
+      <li>☐ Peer set stated (cohort and number of banks); no demo banks included.</li>
+      <li>☐ Currency and units stated (₹ crore unless noted).</li>
+      <li>☐ Narrative reviewed by Senior; deliverables approved by Manager.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2>18. Troubleshooting</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>“Backend unavailable — start the API at localhost:8000”</td><td>Backend tab not running or crashed</td><td>Check Tab 1 for errors; restart with SOP-01. Test with <code>curl http://localhost:8000/api/health</code>. Use <code>localhost:3000</code>, not <code>127.0.0.1</code>.</td></tr>
+    <tr><td><code>zsh: command not found: Uvicorn</code></td><td>Typed the log output instead of the command</td><td>Run <code>.venv/bin/uvicorn app.main:app --reload --port 8000</code> from the <code>backend</code> folder</td></tr>
+    <tr><td><code>cd: no such file or directory</code></td><td>Already inside the project</td><td>Use <code>cd ../frontend</code> from <code>backend</code>, or full path <code>~/Desktop/…/frontend</code></td></tr>
+    <tr><td><code>address already in use</code></td><td>Old process on port 8000</td><td><code>lsof -ti:8000 | xargs kill -9</code> then restart</td></tr>
+    <tr><td><code>ModuleNotFoundError</code></td><td>Dependencies missing after update</td><td><code>.venv/bin/pip install -e ".[dev,postgres]"</code></td></tr>
+    <tr><td><code>no such column</code> / database errors after update</td><td>Old local database schema</td><td>Delete <code>backend/sovereign.db</code> (local data is lost) — or use Supabase (SOP-09)</td></tr>
+    <tr><td>Bank shows “No data yet”</td><td>No report uploaded for it</td><td>SOP-03</td></tr>
+    <tr><td>One bank's figures 100× larger than peers</td><td>Report in ₹ lakh read without its caption</td><td>A Failed magnitude flag should appear; verify the statement heading and re-upload</td></tr>
+    <tr><td>Page stuck on grey placeholders</td><td>Browser cache after an update</td><td>Hard refresh: <b>⌘ + Shift + R</b></td></tr>
+  </table>
+</section>
+
+<section id="revision">
+  <h2>19. Revision history</h2>
+  <table>
+    <tr><th>Version</th><th>Date</th><th>Change</th></tr>
+    <tr><td>1.0</td><td>December 2026</td><td>Initial SOP: Indian bank roster, RBI thresholds, denomination handling, Supabase persistence, GLM AI fallback.</td></tr>
+  </table>
+</section>
+
+<footer>Sovereign · Indian Banking Annual Report Intelligence · SOP-SOV-001 v1.0 · Figures in ₹ crore unless stated. Print this page (⌘ + P) for a PDF copy.</footer>
+</main>
+</div>
+</body>
+</html>
